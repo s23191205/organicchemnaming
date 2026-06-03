@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HKDSE 有機化學命名互動溫習站</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@300;400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans HK', sans-serif;
+            background-color: #f0fdf4; /* Light green background */
+        }
+        
+        /* Flashcard Animation Styles */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        
+        .flashcard-inner {
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* Subscript sizing */
+        sub { font-size: 0.65em; }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #e2e8f0; }
+        ::-webkit-scrollbar-thumb { background: #22c55e; border-radius: 4px; }
+    </style>
+</head>
+<body class="text-slate-800 h-screen flex flex-col overflow-hidden">
+
+    <!-- Header -->
+    <header class="bg-green-600 text-white shadow-md p-4 shrink-0 relative overflow-hidden">
+        <div class="absolute right-0 top-0 opacity-10 text-8xl transform translate-x-4 -translate-y-4">🧪</div>
+        <div class="max-w-5xl mx-auto flex items-center justify-between relative z-10">
+            <div class="flex items-center gap-3">
+                <span class="text-4xl">😎</span>
+                <div>
+                    <h1 class="text-2xl font-bold">HKDSE 有機化學命名 (CMI)</h1>
+                    <p class="text-sm text-green-100">搞笑記憶法 × 認知心理學：譚仔落單公式幫你拎 5**！</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white shadow-sm shrink-0">
+        <div class="max-w-5xl mx-auto flex overflow-x-auto">
+            <button onclick="switchTab('flowchart')" id="tab-btn-flowchart" class="flex-1 py-3 px-4 text-center border-b-4 border-green-500 text-green-600 font-bold whitespace-nowrap transition-colors">
+                🗺️ 命名邏輯流程
+            </button>
+            <button onclick="switchTab('cheatsheet')" id="tab-btn-cheatsheet" class="flex-1 py-3 px-4 text-center border-b-4 border-transparent text-slate-500 hover:text-green-600 font-medium whitespace-nowrap transition-colors">
+                📄 終極視覺秘笈
+            </button>
+            <button onclick="switchTab('flashcards')" id="tab-btn-flashcards" class="flex-1 py-3 px-4 text-center border-b-4 border-transparent text-slate-500 hover:text-green-600 font-medium whitespace-nowrap transition-colors">
+                🧠 基礎記憶卡
+            </button>
+            <button onclick="switchTab('quiz')" id="tab-btn-quiz" class="flex-1 py-3 px-4 text-center border-b-4 border-transparent text-slate-500 hover:text-green-600 font-medium whitespace-nowrap transition-colors">
+                🎮 實戰測驗挑戰
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-y-auto p-4 md:p-8">
+        <div class="max-w-5xl mx-auto">
+
+            <!-- Section 1: Flowchart (With Metaphors) -->
+            <section id="tab-flowchart" class="block animate-fade-in">
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                    <h2 class="text-2xl font-bold text-green-700 mb-4 border-b-2 border-green-100 pb-2">化學命名 5 步曲：黑幫 VIP 與譚仔落單法</h2>
+                    <p class="text-slate-600 mb-6">背死書太無聊？我們把化學命名想像成<strong>黑幫幫派</strong>和<strong>譚仔落單</strong>，包你一秒入腦！請依照以下順序為分子命名：</p>
+                    
+                    <div class="space-y-4 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-1 before:bg-gradient-to-b before:from-green-400 before:to-emerald-600">
+                        
+                        <!-- Step 1 -->
+                        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                            <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-green-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">1</div>
+                            <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] bg-white p-4 rounded-lg shadow-md border border-slate-200 border-l-4 border-l-emerald-500 hover:shadow-lg transition-shadow">
+                                <h3 class="font-bold text-lg text-emerald-600 mb-1">🐉 尋找「龍頭大佬」(主鏈)</h3>
+                                <p class="text-sm text-slate-600">找出包含主要官能基的<strong>最長連續碳鏈</strong>。就像找勢力最大的黑幫字頭，數數有幾個碳原子（甲、乙、丙...）來決定字首。</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                            <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-green-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">2</div>
+                            <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] bg-white p-4 rounded-lg shadow-md border border-slate-200 border-l-4 border-l-red-500 hover:shadow-lg transition-shadow">
+                                <h3 class="font-bold text-lg text-red-600 mb-1">👑 確認「VIP 貴賓」(主要官能基)</h3>
+                                <p class="text-sm text-slate-600">在龍頭大佬身上，誰是最尊貴的 VIP？找出主要的官能基（如 -OH 醇、-COOH 酸），這會決定整個名字最後的<strong>字尾</strong>。</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                            <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-green-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">3</div>
+                            <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] bg-white p-4 rounded-lg shadow-md border border-slate-200 border-l-4 border-l-orange-400 hover:shadow-lg transition-shadow">
+                                <h3 class="font-bold text-lg text-orange-500 mb-1">💺 幫 VIP「霸靚位」(碳鏈編號)</h3>
+                                <p class="text-sm text-slate-600">從主鏈的一端開始為碳原子編號（1, 2, 3...）。原則是：<strong>VIP 絕對不可以走遠路！</strong>必須讓主要官能基獲得盡可能<strong>最小</strong>的座位編號。</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                            <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-green-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">4</div>
+                            <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] bg-white p-4 rounded-lg shadow-md border border-slate-200 border-l-4 border-l-blue-400 hover:shadow-lg transition-shadow">
+                                <h3 class="font-bold text-lg text-blue-500 mb-1">👦 點齊「跟班𡃁仔」(取代基)</h3>
+                                <p class="text-sm text-slate-600">除了主鏈和 VIP，剩下掛在旁邊的（如甲基、氯、溴）就是跟班。記下他們分別坐在第幾個位。相同跟班用「二」、「三」表示。</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 -->
+                        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                            <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-green-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">5</div>
+                            <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] bg-amber-50 p-4 rounded-lg shadow-md border border-amber-200 border-l-4 border-l-amber-500 hover:shadow-lg transition-shadow">
+                                <h3 class="font-bold text-lg text-amber-700 mb-1">🍜 組合：「譚仔落單公式」</h3>
+                                <p class="text-sm text-slate-700 mb-2">就像落單一樣：<br><strong>(邊個位 - 加咩餸) + (湯底) - (VIP 位 - 米線種類)</strong></p>
+                                <p class="text-sm bg-white p-2 border border-amber-200 rounded font-mono shadow-sm">
+                                    [跟班位置]-[跟班名稱]<span class="text-emerald-600 font-bold">[大佬字首]</span>-<span class="text-orange-500 font-bold">[VIP位置]</span>-<span class="text-red-500 font-bold">[字尾]</span>
+                                </p>
+                                <p class="text-xs text-slate-500 mt-2 border-t border-amber-200 pt-2">例子：CH<sub>3</sub>-CH(CH<sub>3</sub>)-CH<sub>2</sub>-CH<sub>2</sub>-OH <br>=> <span class="text-blue-600">3-甲基</span><span class="text-emerald-600 font-bold">丁</span>-<span class="text-orange-500 font-bold">1</span>-<span class="text-red-500 font-bold">醇</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Cheat Sheet -->
+            <section id="tab-cheatsheet" class="hidden animate-fade-in">
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                    <h2 class="text-2xl font-bold text-green-700 mb-2 border-b-2 border-green-100 pb-2">有機化合物命名終極秘笈 (Cheat Sheet)</h2>
+                    <p class="text-slate-600 mb-6 text-sm">利用<strong>圖形組織者 (Graphic Organizer)</strong>，將核心記憶點視覺化，降低大腦處理資訊的負荷。建議截圖保存在手機內隨時查閱！</p>
+                    
+                    <!-- Formula Block -->
+                    <div class="bg-gradient-to-r from-emerald-50 to-green-100 rounded-xl p-5 mb-6 border border-green-200">
+                        <h3 class="text-sm font-bold text-green-800 mb-3 tracking-widest uppercase">💡 IUPAC 命名萬用公式 (譚仔落單法)</h3>
+                        <div class="flex flex-wrap items-center gap-2 text-center text-sm md:text-base font-bold text-slate-700">
+                            <div class="bg-white px-3 py-2 rounded shadow-sm border-l-4 border-blue-400">取代基編號</div>
+                            <span class="text-green-500">-</span>
+                            <div class="bg-white px-3 py-2 rounded shadow-sm border-l-4 border-blue-500">取代基名稱</div>
+                            <div class="bg-white px-3 py-2 rounded shadow-sm border-l-4 border-emerald-500">主鏈碳數 (字首)</div>
+                            <span class="text-green-500">-</span>
+                            <div class="bg-white px-3 py-2 rounded shadow-sm border-l-4 border-orange-400">雙鍵/三鍵位置</div>
+                            <span class="text-green-500">-</span>
+                            <div class="bg-white px-3 py-2 rounded shadow-sm border-l-4 border-red-500">官能基位置與字尾</div>
+                        </div>
+                        <p class="mt-3 text-xs text-slate-500">例: <strong>4</strong> - <strong>甲基</strong><strong>戊</strong> - <strong>2</strong> - <strong>烯</strong> - <strong>1</strong> - <strong>醇</strong> (4-methylpent-2-en-1-ol)</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Carbon Numbers -->
+                        <div class="md:col-span-1 bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+                            <div class="bg-emerald-50 px-4 py-2 border-b border-emerald-200 font-bold text-emerald-800 text-sm">🐉 龍頭大佬 (碳原子數目字首)</div>
+                            <table class="w-full text-sm">
+                                <tbody class="divide-y divide-slate-100 text-center">
+                                    <tr class="hover:bg-slate-50"><td class="py-1.5 text-slate-500">1</td><td class="py-1.5 font-bold text-emerald-600">甲 (Meth)</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="py-1.5 text-slate-500">2</td><td class="py-1.5 font-bold text-emerald-600">乙 (Eth)</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="py-1.5 text-slate-500">3</td><td class="py-1.5 font-bold text-emerald-600">丙 (Prop)</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="py-1.5 text-slate-500">4</td><td class="py-1.5 font-bold text-emerald-600">丁 (But)</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="py-1.5 text-slate-500">5</td><td class="py-1.5 font-bold text-emerald-600">戊 (Pent)</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="py-1.5 text-slate-500">6</td><td class="py-1.5 font-bold text-emerald-600">己 (Hex)</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="py-1.5 text-slate-500">7</td><td class="py-1.5 font-bold text-emerald-600">庚 (Hept)</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="py-1.5 text-slate-500">8</td><td class="py-1.5 font-bold text-emerald-600">辛 (Oct)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Substituents -->
+                        <div class="md:col-span-2 bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+                            <div class="bg-blue-50 px-4 py-2 border-b border-blue-200 font-bold text-blue-800 text-sm">👦 旁邊的跟班 (常見取代基) - 放最前</div>
+                            <div class="p-4 grid grid-cols-2 gap-4 text-sm">
+                                <div class="bg-white p-3 rounded flex justify-between items-center border border-slate-100 shadow-sm">
+                                    <span class="font-mono text-blue-700 font-bold">-CH<sub>3</sub></span>
+                                    <span class="font-bold text-slate-700">甲基 (Methyl)</span>
+                                </div>
+                                <div class="bg-white p-3 rounded flex justify-between items-center border border-slate-100 shadow-sm">
+                                    <span class="font-mono text-blue-700 font-bold">-CH<sub>2</sub>CH<sub>3</sub></span>
+                                    <span class="font-bold text-slate-700">乙基 (Ethyl)</span>
+                                </div>
+                                <div class="bg-white p-3 rounded flex justify-between items-center border border-slate-100 shadow-sm">
+                                    <span class="font-mono text-blue-700 font-bold">-F, -Cl</span>
+                                    <span class="font-bold text-slate-700">氟 (Fluoro) / 氯 (Chloro)</span>
+                                </div>
+                                <div class="bg-white p-3 rounded flex justify-between items-center border border-slate-100 shadow-sm">
+                                    <span class="font-mono text-blue-700 font-bold">-Br, -I</span>
+                                    <span class="font-bold text-slate-700">溴 (Bromo) / 碘 (Iodo)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Functional Groups Table -->
+                    <div class="mt-6 bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+                        <div class="bg-red-50 px-4 py-3 border-b border-red-200 font-bold text-red-800 text-sm">👑 惹不起的 VIP (HKDSE 必背同系列與官能基表) - 決定字尾</div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm whitespace-nowrap">
+                                <thead class="bg-white text-slate-500 border-b border-slate-200">
+                                    <tr>
+                                        <th class="px-4 py-3 font-medium">同系列 (Family)</th>
+                                        <th class="px-4 py-3 font-medium">官能基 (Group)</th>
+                                        <th class="px-4 py-3 font-medium">字尾 (Suffix)</th>
+                                        <th class="px-4 py-3 font-medium">例子 (Example)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    <tr class="hover:bg-red-50 transition-colors">
+                                        <td class="px-4 py-3 font-bold text-slate-700">烷烴 (Alkane)</td>
+                                        <td class="px-4 py-3 text-slate-500">(僅單鍵)</td>
+                                        <td class="px-4 py-3 font-bold text-red-600">- 烷 (-ane)</td>
+                                        <td class="px-4 py-3">乙<span class="text-red-500 font-bold">烷</span> (Ethane)</td>
+                                    </tr>
+                                    <tr class="hover:bg-red-50 transition-colors bg-slate-50/50">
+                                        <td class="px-4 py-3 font-bold text-slate-700">烯烴 (Alkene)</td>
+                                        <td class="px-4 py-3 font-mono font-bold text-orange-600">C=C 雙鍵</td>
+                                        <td class="px-4 py-3 font-bold text-red-600">- 烯 (-ene)</td>
+                                        <td class="px-4 py-3">乙<span class="text-red-500 font-bold">烯</span> (Ethene)</td>
+                                    </tr>
+                                    <tr class="hover:bg-red-50 transition-colors">
+                                        <td class="px-4 py-3 font-bold text-slate-700">醇 (Alkanol)</td>
+                                        <td class="px-4 py-3 font-mono font-bold text-red-500">-OH (羥基)</td>
+                                        <td class="px-4 py-3 font-bold text-red-600">- 醇 (-anol)</td>
+                                        <td class="px-4 py-3">乙<span class="text-red-500 font-bold">醇</span> (Ethanol)</td>
+                                    </tr>
+                                    <tr class="hover:bg-red-50 transition-colors bg-slate-50/50">
+                                        <td class="px-4 py-3 font-bold text-slate-700">羧酸 (Carboxylic Acid)</td>
+                                        <td class="px-4 py-3 font-mono font-bold text-red-500">-COOH (羧基)</td>
+                                        <td class="px-4 py-3 font-bold text-red-600">- 酸 (-anoic acid)</td>
+                                        <td class="px-4 py-3">乙<span class="text-red-500 font-bold">酸</span> (Ethanoic acid)</td>
+                                    </tr>
+                                    <tr class="hover:bg-red-50 transition-colors">
+                                        <td class="px-4 py-3 font-bold text-slate-700">醛 (Aldehyde)</td>
+                                        <td class="px-4 py-3 font-mono font-bold text-purple-600">-CHO (醛基)</td>
+                                        <td class="px-4 py-3 font-bold text-red-600">- 醛 (-anal)</td>
+                                        <td class="px-4 py-3">乙<span class="text-red-500 font-bold">醛</span> (Ethanal)</td>
+                                    </tr>
+                                    <tr class="hover:bg-red-50 transition-colors bg-slate-50/50">
+                                        <td class="px-4 py-3 font-bold text-slate-700">酮 (Ketone)</td>
+                                        <td class="px-4 py-3 font-mono font-bold text-purple-600">-C=O (羰基)</td>
+                                        <td class="px-4 py-3 font-bold text-red-600">- 酮 (-anone)</td>
+                                        <td class="px-4 py-3">丙<span class="text-red-500 font-bold">酮</span> (Propanone)</td>
+                                    </tr>
+                                    <tr class="hover:bg-red-50 transition-colors">
+                                        <td class="px-4 py-3 font-bold text-slate-700">酯 (Ester)</td>
+                                        <td class="px-4 py-3 font-mono font-bold text-pink-600">-COO- (酯基)</td>
+                                        <td class="px-4 py-3 font-bold text-red-600">某酸某酯 (-anoate)</td>
+                                        <td class="px-4 py-3">乙<span class="text-red-500 font-bold">酸</span>乙<span class="text-red-500 font-bold">酯</span></td>
+                                    </tr>
+                                    <tr class="hover:bg-red-50 transition-colors bg-slate-50/50">
+                                        <td class="px-4 py-3 font-bold text-slate-700">胺 (Amine)</td>
+                                        <td class="px-4 py-3 font-mono font-bold text-indigo-600">-NH<sub>2</sub> (氨基)</td>
+                                        <td class="px-4 py-3 font-bold text-red-600">- 胺 (-amine)</td>
+                                        <td class="px-4 py-3">甲<span class="text-red-500 font-bold">胺</span> (Methylamine)</td>
+                                    </tr>
+                                    <tr class="hover:bg-red-50 transition-colors">
+                                        <td class="px-4 py-3 font-bold text-slate-700">酰胺 (Amide)</td>
+                                        <td class="px-4 py-3 font-mono font-bold text-indigo-600">-CONH<sub>2</sub> (酰胺基)</td>
+                                        <td class="px-4 py-3 font-bold text-red-600">- 酰胺 (-amide)</td>
+                                        <td class="px-4 py-3">乙<span class="text-red-500 font-bold">酰胺</span> (Ethanamide)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Flashcards -->
+            <section id="tab-flashcards" class="hidden animate-fade-in">
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-8 text-center">
+                    <h2 class="text-2xl font-bold text-green-700 mb-2">主動回想記憶卡 (Active Recall)</h2>
+                    <p class="text-slate-600 mb-6">點擊卡片翻轉查看答案。利用大腦主動提取資訊的過程，能顯著加深長期記憶。</p>
+                    
+                    <div class="flex justify-center mb-6">
+                        <div class="w-full max-w-sm h-64 perspective-1000 cursor-pointer flashcard" onclick="this.classList.toggle('flipped')">
+                            <div class="w-full h-full relative transform-style-3d flashcard-inner">
+                                <!-- Front -->
+                                <div class="absolute w-full h-full backface-hidden bg-gradient-to-br from-green-400 to-emerald-600 rounded-2xl shadow-xl flex flex-col items-center justify-center p-6 text-white border-4 border-white">
+                                    <span class="text-sm font-bold uppercase tracking-widest opacity-80 mb-2" id="fc-category">碳數目字首</span>
+                                    <h3 class="text-4xl font-bold text-center" id="fc-front">1 個碳原子</h3>
+                                    <p class="mt-8 text-xs opacity-75">👆 點擊翻轉查看</p>
+                                </div>
+                                <!-- Back -->
+                                <div class="absolute w-full h-full backface-hidden bg-white rounded-2xl shadow-xl flex flex-col items-center justify-center p-6 text-emerald-700 border-4 border-emerald-500 rotate-y-180">
+                                    <span class="text-sm font-bold uppercase tracking-widest opacity-60 mb-2">答案</span>
+                                    <h3 class="text-5xl font-bold text-center" id="fc-back">甲 (Meth-)</h3>
+                                    <p class="mt-4 text-sm text-slate-500" id="fc-note">例如：甲烷 (Methane)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center gap-4">
+                        <button onclick="prevCard()" class="px-6 py-2 bg-slate-200 hover:bg-slate-300 rounded-full font-bold text-slate-700 transition shadow-sm">上一張</button>
+                        <span class="flex items-center text-slate-500 font-medium bg-slate-100 px-4 rounded-full" id="fc-counter">1 / 11</span>
+                        <button onclick="nextCard()" class="px-6 py-2 bg-green-500 hover:bg-green-600 rounded-full font-bold text-white transition shadow-md">下一張</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Quiz -->
+            <section id="tab-quiz" class="hidden animate-fade-in">
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                    <div class="flex justify-between items-center mb-6 border-b-2 border-green-100 pb-2">
+                        <h2 class="text-2xl font-bold text-green-700">實戰測驗 (Immediate Feedback)</h2>
+                        <div class="bg-green-100 text-green-800 px-4 py-1 rounded-full font-bold text-sm">
+                            分數: <span id="quiz-score">0</span>
+                        </div>
+                    </div>
+
+                    <div id="quiz-intro" class="text-center py-8">
+                        <div class="text-5xl mb-4">🎮</div>
+                        <p class="text-lg text-slate-600 mb-6">準備好測試你的化學落單能力了嗎？<br>做錯了不要緊，即時的錯題解析能幫你真正理解概念！</p>
+                        <button onclick="startQuiz()" class="px-8 py-3 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white rounded-full font-bold shadow-lg transform hover:scale-105 transition-all">
+                            開始實戰測驗
+                        </button>
+                    </div>
+
+                    <div id="quiz-container" class="hidden">
+                        <div class="mb-4 flex justify-between text-sm text-slate-500 font-bold">
+                            <span id="quiz-progress" class="bg-slate-100 px-3 py-1 rounded-full">問題 1 / 5</span>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-lg p-6 mb-6 flex flex-col items-center justify-center border-2 border-dashed border-slate-200 min-h-[150px]">
+                            <h3 class="text-slate-500 mb-4 font-medium flex items-center gap-2">
+                                <span class="text-xl">✍️</span> 請寫出以下結構的系統名稱：
+                            </h3>
+                            <div class="text-3xl md:text-4xl font-bold text-slate-800 tracking-wider text-center" id="quiz-question">
+                                CH<sub>3</sub>-CH<sub>2</sub>-CH<sub>2</sub>-OH
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="quiz-options">
+                            <!-- Options injected by JS -->
+                        </div>
+
+                        <!-- Feedback Box -->
+                        <div id="quiz-feedback" class="hidden mt-6 p-5 rounded-xl shadow-inner border">
+                            <div class="flex items-start gap-4">
+                                <div id="feedback-icon" class="text-3xl mt-1"></div>
+                                <div class="flex-1">
+                                    <h4 id="feedback-title" class="font-bold text-lg mb-2"></h4>
+                                    <p id="feedback-text" class="text-slate-700 text-sm leading-relaxed"></p>
+                                    <div class="mt-4 text-right">
+                                        <button onclick="nextQuestion()" id="next-q-btn" class="px-6 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-lg font-bold text-sm transition shadow-md">
+                                            下一題 ➔
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results Screen -->
+                    <div id="quiz-results" class="hidden text-center py-10">
+                        <div class="text-6xl mb-4" id="result-emoji">🏆</div>
+                        <h2 class="text-3xl font-bold text-slate-800 mb-2">測驗完成！</h2>
+                        <p class="text-lg text-slate-600 mb-6">你的總分是：<span id="final-score" class="font-bold text-green-600 text-4xl"></span> / <span id="total-questions" class="font-bold text-xl"></span></p>
+                        <div class="bg-slate-50 p-6 rounded-xl inline-block max-w-md mb-8 border border-slate-200">
+                            <p id="result-message" class="text-md text-slate-700 font-medium"></p>
+                        </div>
+                        <br>
+                        <button onclick="startQuiz()" class="px-8 py-3 bg-green-500 hover:bg-green-600 text-white rounded-full font-bold shadow-lg transition">
+                            🔄 重新挑戰
+                        </button>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        // --- TAB MANAGEMENT ---
+        function switchTab(tabId) {
+            // Hide all sections
+            document.querySelectorAll('main section').forEach(sec => sec.classList.add('hidden'));
+            document.querySelectorAll('main section').forEach(sec => sec.classList.remove('block'));
+            
+            // Reset tab styles
+            document.querySelectorAll('nav button').forEach(btn => {
+                btn.classList.remove('border-green-500', 'text-green-600');
+                btn.classList.add('border-transparent', 'text-slate-500');
+            });
+
+            // Show selected section
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabId}`).classList.add('block');
+            
+            // Highlight selected tab
+            const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+            activeBtn.classList.remove('border-transparent', 'text-slate-500');
+            activeBtn.classList.add('border-green-500', 'text-green-600');
+        }
+
+        // --- FLASHCARD DATA & LOGIC ---
+        const flashcards = [
+            { cat: "🐉 龍頭大佬字首", front: "1個碳原子", back: "甲 (Meth-)", note: "例: 甲烷 CH₄" },
+            { cat: "🐉 龍頭大佬字首", front: "2個碳原子", back: "乙 (Eth-)", note: "例: 乙烷 C₂H₆" },
+            { cat: "🐉 龍頭大佬字首", front: "3個碳原子", back: "丙 (Prop-)", note: "例: 丙烷 C₃H₈" },
+            { cat: "🐉 龍頭大佬字首", front: "4個碳原子", back: "丁 (But-)", note: "例: 丁烷 C₄H₁₀" },
+            { cat: "🐉 龍頭大佬字首", front: "5個碳原子", back: "戊 (Pent-)", note: "例: 戊烷 C₅H₁₂" },
+            { cat: "🐉 龍頭大佬字首", front: "6個碳原子", back: "己 (Hex-)", note: "例: 己烷 C₆H₁₄" },
+            { cat: "👑 VIP 官能基字尾", front: "含有 C=C 雙鍵", back: "-烯 (-ene)", note: "例: 乙烯 Ethene" },
+            { cat: "👑 VIP 官能基字尾", front: "含有 -OH 羥基", back: "-醇 (-anol)", note: "例: 乙醇 Ethanol" },
+            { cat: "👑 VIP 官能基字尾", front: "含有 -COOH 羧基", back: "-酸 (-anoic acid)", note: "例: 乙酸 Ethanoic acid" },
+            { cat: "👦 跟班名稱 (取代基)", front: "分支: -CH₃", back: "甲基 (Methyl-)", note: "連接在主鏈上的單碳分支" },
+            { cat: "👦 跟班名稱 (取代基)", front: "分支: -Br", back: "溴 (Bromo-)", note: "鹵素取代基之一" }
+        ];
+
+        let currentCardIdx = 0;
+
+        function updateFlashcard() {
+            const card = flashcards[currentCardIdx];
+            document.getElementById('fc-category').textContent = card.cat;
+            document.getElementById('fc-front').innerHTML = card.front;
+            document.getElementById('fc-back').innerHTML = card.back;
+            document.getElementById('fc-note').innerHTML = card.note;
+            document.getElementById('fc-counter').textContent = `${currentCardIdx + 1} / ${flashcards.length}`;
+            
+            // Ensure card is flipped to front when changing
+            const cardElement = document.querySelector('.flashcard');
+            cardElement.classList.remove('flipped');
+        }
+
+        function nextCard() {
+            currentCardIdx = (currentCardIdx + 1) % flashcards.length;
+            updateFlashcard();
+        }
+
+        function prevCard() {
+            currentCardIdx = (currentCardIdx - 1 + flashcards.length) % flashcards.length;
+            updateFlashcard();
+        }
+
+        // Initialize first card
+        updateFlashcard();
+
+
+        // --- QUIZ DATA & LOGIC ---
+        const quizData = [
+            {
+                q: "CH<sub>3</sub>-CH<sub>2</sub>-CH<sub>2</sub>-CH<sub>3</sub>",
+                options: ["丙烷", "丁烷", "戊烷", "2-甲基丙烷"],
+                ans: 1,
+                exp: "這是一個直鏈烷烴，沒有「跟班」分支。最長「大佬」有4個碳，字首為「丁」，全是單鍵，字尾為「烷」。"
+            },
+            {
+                q: "CH<sub>3</sub>-CH(OH)-CH<sub>3</sub>",
+                options: ["丙-1-醇", "丙-2-醇", "丙醇", "乙醇"],
+                ans: 1,
+                exp: "大佬有3個碳（丙）。VIP 是 -OH（醇）。VIP 坐在第2個碳位，所以座位標示為 2。組合為：丙-2-醇。"
+            },
+            {
+                q: "CH<sub>3</sub>-CH(CH<sub>3</sub>)-CH<sub>2</sub>-CH<sub>3</sub>",
+                options: ["2-甲基丁烷", "3-甲基丁烷", "戊烷", "2-乙基丙烷"],
+                ans: 0,
+                exp: "最長連續大佬有4個碳（丁烷）。有一個甲基（-CH₃）作為跟班。為了讓跟班拿到最小號碼座位，從左數起是2號。故為 2-甲基丁烷。"
+            },
+            {
+                q: "CH<sub>3</sub>-CH<sub>2</sub>-COOH",
+                options: ["乙酸", "丙酸", "丁酸", "丙醇"],
+                ans: 1,
+                exp: "含有超級 VIP -COOH（羧酸）。碳鏈包含羧基的碳，總共3個碳，字首「丙」。注意：羧基永遠是1號位大佬，所以不用寫「丙-1-酸」，直接叫丙酸。"
+            },
+            {
+                q: "CH<sub>2</sub>=CH-CH<sub>2</sub>-CH<sub>3</sub>",
+                options: ["丁-1-烯", "丁-2-烯", "丁烷", "丙烯"],
+                ans: 0,
+                exp: "VIP 是 C=C 雙鍵（烯烴）。大佬有4個碳（丁）。VIP 不能走遠路，所以從左端開始數，雙鍵在 1號位。故為丁-1-烯。"
+            },
+            {
+                q: "CH<sub>3</sub>-CH(Br)-CH<sub>2</sub>-CH<sub>3</sub>",
+                options: ["2-溴丁烷", "3-溴丁烷", "1-溴-1-甲基丙烷", "溴代丁烷"],
+                ans: 0,
+                exp: "大佬4個碳（丁烷）。溴（-Br）是跟班。從左端數能讓跟班坐2號位（較小數字），若從右數則是3號位。故為 2-溴丁烷。"
+            }
+        ];
+
+        let currentQuizIdx = 0;
+        let score = 0;
+        let selectedQuestions = [];
+        let hasAnsweredCurrent = false;
+
+        function startQuiz() {
+            // Shuffle and pick 5 questions
+            selectedQuestions = [...quizData].sort(() => 0.5 - Math.random()).slice(0, 5);
+            currentQuizIdx = 0;
+            score = 0;
+            
+            document.getElementById('quiz-intro').classList.add('hidden');
+            document.getElementById('quiz-results').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            hasAnsweredCurrent = false;
+            const q = selectedQuestions[currentQuizIdx];
+            
+            document.getElementById('quiz-progress').textContent = `問題 ${currentQuizIdx + 1} / ${selectedQuestions.length}`;
+            document.getElementById('quiz-question').innerHTML = q.q;
+            
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+            
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full py-4 px-6 text-left border-2 border-slate-200 rounded-xl hover:border-green-400 hover:bg-green-50 font-medium text-slate-700 transition duration-200 focus:outline-none shadow-sm';
+                btn.innerHTML = `<span class="inline-block w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold text-center leading-8 mr-3 border border-slate-200">${String.fromCharCode(65 + idx)}</span> <span class="text-lg">${opt}</span>`;
+                btn.onclick = () => checkAnswer(idx, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById('quiz-feedback').classList.add('hidden');
+        }
+
+        function checkAnswer(selectedIdx, btnElement) {
+            if (hasAnsweredCurrent) return;
+            hasAnsweredCurrent = true;
+
+            const q = selectedQuestions[currentQuizIdx];
+            const isCorrect = selectedIdx === q.ans;
+            
+            const optionsBtns = document.getElementById('quiz-options').children;
+            
+            // Highlight correct and incorrect
+            for(let i=0; i<optionsBtns.length; i++) {
+                optionsBtns[i].disabled = true;
+                const letterSpan = optionsBtns[i].querySelector('span');
+                
+                if (i === q.ans) {
+                    optionsBtns[i].classList.replace('border-slate-200', 'border-green-500');
+                    optionsBtns[i].classList.replace('hover:bg-green-50', 'bg-green-100');
+                    optionsBtns[i].classList.add('text-green-900', 'ring-2', 'ring-green-400', 'ring-offset-2');
+                    letterSpan.classList.replace('bg-slate-100', 'bg-green-500');
+                    letterSpan.classList.replace('text-slate-600', 'text-white');
+                } else if (i === selectedIdx && !isCorrect) {
+                    optionsBtns[i].classList.replace('border-slate-200', 'border-red-400');
+                    optionsBtns[i].classList.replace('hover:bg-green-50', 'bg-red-50');
+                    optionsBtns[i].classList.add('text-red-800');
+                    letterSpan.classList.replace('bg-slate-100', 'bg-red-500');
+                    letterSpan.classList.replace('text-slate-600', 'text-white');
+                } else {
+                    optionsBtns[i].classList.add('opacity-50');
+                }
+            }
+
+            // Show feedback box
+            const fbBox = document.getElementById('quiz-feedback');
+            const fbIcon = document.getElementById('feedback-icon');
+            const fbTitle = document.getElementById('feedback-title');
+            const fbText = document.getElementById('feedback-text');
+            const nextBtn = document.getElementById('next-q-btn');
+
+            fbBox.classList.remove('hidden', 'bg-green-50', 'bg-red-50', 'text-green-900', 'text-red-900', 'border-green-300', 'border-red-300');
+            
+            if (isCorrect) {
+                score++;
+                updateScoreDisplay();
+                fbBox.classList.add('bg-green-50', 'text-green-900', 'border-green-300');
+                fbIcon.textContent = '✅';
+                fbTitle.textContent = '完全正確！';
+            } else {
+                fbBox.classList.add('bg-red-50', 'text-red-900', 'border-red-300');
+                fbIcon.textContent = '❌';
+                fbTitle.textContent = '哎呀，差一點！看看解析：';
+            }
+            
+            fbText.innerHTML = `<strong>💡 老師解析：</strong><br><span class="mt-1 inline-block text-slate-800">${q.exp}</span>`;
+            
+            if (currentQuizIdx === selectedQuestions.length - 1) {
+                nextBtn.textContent = "查看最終成績 🏆";
+                nextBtn.classList.replace('bg-slate-800', 'bg-green-600');
+                nextBtn.classList.replace('hover:bg-slate-900', 'hover:bg-green-700');
+            } else {
+                nextBtn.textContent = "下一題 ➔";
+                nextBtn.classList.replace('bg-green-600', 'bg-slate-800');
+                nextBtn.classList.replace('hover:bg-green-700', 'hover:bg-slate-900');
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuizIdx < selectedQuestions.length - 1) {
+                currentQuizIdx++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-results').classList.remove('hidden');
+            
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('total-questions').textContent = selectedQuestions.length;
+            
+            const msgEl = document.getElementById('result-message');
+            const emojiEl = document.getElementById('result-emoji');
+            
+            if (score === 5) {
+                emojiEl.textContent = "👑";
+                msgEl.textContent = "太屈機啦！你已經完全掌握咗「譚仔落單命名法」，可以出去收𡃁做大佬！";
+            } else if (score >= 3) {
+                emojiEl.textContent = "👍";
+                msgEl.textContent = "表現唔錯！再多去「終極視覺秘笈」溫習下 VIP 同跟班嘅位置，好快就拎滿分！";
+            } else {
+                emojiEl.textContent = "💪";
+                msgEl.textContent = "化學命名需要少少時間適應。建議先返去睇熟「命名邏輯流程」，用黑幫大佬嘅角度再挑戰一次！";
+            }
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('quiz-score').textContent = score;
+        }
+
+    </script>
+</body>
+</html>
